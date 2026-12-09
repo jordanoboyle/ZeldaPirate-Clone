@@ -37,10 +37,14 @@ function love.update(dt)
     elseif love.keyboard.isDown("down") then
         player.y = player.y + player.speed * dt
     elseif love.keyboard.isDown("left") then
-        player.x = player.x + player.speed * dt
+        player.x = player.x - player.speed * dt
     elseif love.keyboard.isDown("right") then
         player.x = player.x + player.speed * dt
     end
+
+    -- Keep CC inside the current screen for testing purposes until we build screen transitions
+    player.x = math.max(0, math.min(player.x, GAME_WIDTH - player.size))
+    player.y = math.max(HUD_HEIGHT, math.min(player.y, GAME_HEIGHT - player.size))
 end
 
 function love.draw()
